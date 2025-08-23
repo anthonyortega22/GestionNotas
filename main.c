@@ -20,7 +20,12 @@ int main() {
 		printf("4. Mostrar resultados\n");
 		printf("0. Salir\n");
 		printf("Seleccione una opcion: ");
-		scanf("%d", &opcion);
+		
+		if (scanf("%d", &opcion) != 1) {
+			printf("\n? Entrada inválida. Debe ser un número.\n");
+			while (getchar() != '\n'); // limpiar buffer de entrada
+			opcion = -1; // fuerza que caiga en "default"
+		}
 		
 		switch (opcion) {
 		case 1:
